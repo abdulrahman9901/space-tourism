@@ -30,7 +30,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-black text-white`}
       >
         <div className="min-h-screen flex flex-col">
-          <header className="px-6 md:px-10 pt-6 flex items-center justify-between">
+          <header className="pl-6 md:pl-10 pr-0 pt-6 pr-0 flex items-center justify-between">
             <div className="flex items-center gap-10 flex-1">
               <Image
                 src="/assets/shared/logo.svg"
