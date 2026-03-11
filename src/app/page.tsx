@@ -1,8 +1,8 @@
 export default function Home() {
   return (
     <section className="px-6 md:px-10 lg:px-24 py-16 lg:py-32">
-      <div className="mx-auto max-w-6xl grid gap-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-end">
-        <div className="space-y-6 max-w-xl">
+      <div className="mx-auto max-w-6xl flex flex-col gap-16 items-center justify-center lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:justify-start">
+        <div className="space-y-6 max-w-xl w-full text-center lg:w-auto lg:text-left">
           <p className="uppercase tracking-[4.75px] text-sm text-zinc-400">
             So, you want to travel to
           </p>
