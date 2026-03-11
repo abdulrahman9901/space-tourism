@@ -43,27 +43,27 @@ export default function RootLayout({
             <nav className="backdrop-blur bg-white/5 px-10 py-6 relative z-10">
               <ul className="flex gap-10 text-sm tracking-[2.7px] uppercase">
                 <li>
-                  <Link href="/" className="hover:border-b hover:border-white/60 pb-2">
+                  <Link href="/" className="hover:border-b hover:border-white/60 pb-6">
                     <span className="font-bold mr-2">00</span> Home
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/destination"
-                    className="hover:border-b hover:border-white/60 pb-2"
+                    className="hover:border-b hover:border-white/60 pb-6"
                   >
                     <span className="font-bold mr-2">01</span> Destination
                   </Link>
                 </li>
                 <li>
-                  <Link href="/crew" className="hover:border-b hover:border-white/60 pb-2">
+                  <Link href="/crew" className="hover:border-b hover:border-white/60 pb-6">
                     <span className="font-bold mr-2">02</span> Crew
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/technology"
-                    className="hover:border-b hover:border-white/60 pb-2"
+                    className="hover:border-b hover:border-white/60 pb-6"
                   >
                     <span className="font-bold mr-2">03</span> Technology
                   </Link>
