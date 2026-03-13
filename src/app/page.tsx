@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <section className="px-6 md:px-10 lg:px-24 py-16 lg:py-32">
-      <div className="mx-auto max-w-6xl flex flex-col gap-16 items-center justify-center lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:justify-start">
+    <section className="flex flex-col justify-end min-h-[85vh] px-6 md:px-10 lg:px-24 py-16 lg:py-32 pl-[165px] pr-[165px]">
+      <div className="flex flex-col gap-16 items-center justify-center lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:justify-start">
         <div className="space-y-6 max-w-xl w-full text-center lg:w-auto lg:text-left">
           <p className="uppercase tracking-[4.75px] text-sm text-zinc-400">
             So, you want to travel to
@@ -15,7 +15,7 @@ export default function Home() {
             because we’ll give you a truly out of this world experience!
           </p>
         </div>
-        <div className="flex justify-center lg:justify-end">
+        <div className="flex justify-center lg:justify-end m-auto">
           <button
             className="
               relative z-10
