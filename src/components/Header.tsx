@@ -2,52 +2,104 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
+import styles from "./Header.module.css";
+
+const navLinks = [
+  { href: "/", label: "Home", index: "00" },
+  { href: "/destination", label: "Destination", index: "01" },
+  { href: "/crew", label: "Crew", index: "02" },
+  { href: "/technology", label: "Technology", index: "03" },
+] as const;
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="pl-6 md:pl-10 pr-0 pt-6 pr-0 flex items-center justify-between">
-    <div className="flex items-center gap-10 flex-1">
-      <Image
-        src="/assets/shared/logo.svg"
-        alt="Space tourism"
-        width={48}
-        height={48}
-      />
-      <div className="hidden lg:block h-px bg-white/25 flex-1 ml-10 mr-[-4rem]" />
-    </div>
-    <nav className="backdrop-blur bg-white/5 px-10 py-6 relative z-10">
-      <ul className="flex gap-10 text-sm tracking-[2.7px] uppercase">
-        <li>
-          <Link href="/" className="hover:border-b hover:border-white/60 pb-6">
-            <span className="font-bold mr-2">00</span> Home
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/destination"
-            className="hover:border-b hover:border-white/60 pb-6"
-          >
-            <span className="font-bold mr-2">01</span> Destination
-          </Link>
-        </li>
-        <li>
-          <Link href="/crew" className="hover:border-b hover:border-white/60 pb-6">
-            <span className="font-bold mr-2">02</span> Crew
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/technology"
-            className="hover:border-b hover:border-white/60 pb-6"
-          >
-            <span className="font-bold mr-2">03</span> Technology
-          </Link>
-        </li>
-      </ul>
-    </nav>
-  </header>
+    <header className={styles.root}>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.logoLink} onClick={() => setMenuOpen(false)}>
+          <Image
+            src="/assets/shared/logo.svg"
+            alt="Space tourism"
+            width={48}
+            height={48}
+            className={styles.logoImage}
+          />
+        </Link>
+        <div className={styles.ruleLine} aria-hidden />
+
+        <button
+          type="button"
+          className={styles.menuToggle}
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? panelId : undefined}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <Image
+            src={menuOpen ? "/assets/shared/icon-close.svg" : "/assets/shared/icon-hamburger.svg"}
+            alt=""
+            width={24}
+            height={21}
+            className={styles.menuIcon}
+          />
+        </button>
+
+        <nav className={styles.primaryNav} aria-label="Primary">
+          <ul className={styles.navList}>
+            {navLinks.map(({ href, label, index }) => (
+              <li key={href} className={styles.navItem}>
+                <Link href={href} className={styles.navLink}>
+                  <span className={styles.navIndex}>{index}</span>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      {menuOpen ? (
+        <div
+          id={panelId}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className={styles.mobileOverlay}
+        >
+          <div className={styles.mobileOverlayInner}>
+            <ul className={styles.mobileNavList}>
+              {navLinks.map(({ href, label, index }) => (
+                <li key={href} className={styles.mobileNavItem}>
+                  <Link
+                    href={href}
+                    className={styles.mobileNavLink}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <span className={styles.mobileNavIndex}>{index}</span>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+    </header>
   );
 }
