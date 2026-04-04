@@ -1,0 +1,32 @@
+.page-destination {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page-destination::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #0b0d17;
+  background-image: url("/assets/destination/background-destination-mobile.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (min-width: 768px) {
+  .page-destination::before {
+    background-image: url("/assets/destination/background-destination-tablet.jpg");
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-destination::before {
+    background-image: url("/assets/destination/background-destination-desktop.jpg");
+  }
+}
