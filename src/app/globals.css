@@ -4,6 +4,17 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-nav: var(--font-barlow-condensed), ui-sans-serif, sans-serif;
+  --font-display: var(--font-bellefair), Georgia, serif;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --layout-frame-max: 1440px;
+  --layout-content-max: 1110px;
+  --layout-gutter-x: 165px;
+  --layout-header-height: 136px;
+  --layout-page-min-height: 792px;
 }
 
 body {
@@ -11,20 +22,4 @@ body {
   min-height: 100vh;
   background-color: #0b0d17;
   color: #d0d6f9;
-  background-image: url("/assets/home/background-home-mobile.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-}
-
-@media (min-width: 768px) {
-  body {
-    background-image: url("/assets/home/background-home-tablet.jpg");
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    background-image: url("/assets/home/background-home-desktop.jpg");
-  }
 }
