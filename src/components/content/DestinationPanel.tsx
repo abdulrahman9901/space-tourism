@@ -20,8 +20,6 @@ export function DestinationPanel({ items }: DestinationPanelProps) {
     <InnerPageLayout
       eyebrowIndex="01"
       eyebrowTitle="Pick your destination"
-      desktopMediaEnd
-      stackMediaFirstOnMobile={false}
       media={
         <div className={styles.mediaFrame}>
           <Image
