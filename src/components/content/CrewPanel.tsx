@@ -43,11 +43,10 @@ export function CrewPanel({ members }: CrewPanelProps) {
               type="button"
               role="tab"
               aria-selected={i === active}
+              aria-label={m.role}
               className={`${styles.tab} ${i === active ? styles.tabActive : styles.tabInactive}`}
               onClick={() => setActive(i)}
-            >
-              {m.role}
-            </button>
+            />
           ))}
         </div>
         <p className={styles.role}>{current.role}</p>
