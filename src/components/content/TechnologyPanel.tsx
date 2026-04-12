@@ -21,7 +21,7 @@ export function TechnologyPanel({ items }: TechnologyPanelProps) {
       eyebrowIndex="03"
       eyebrowTitle="Space launch 101"
       desktopMediaEnd
-      stackMediaFirstOnMobile={false}
+      stackMediaFirstOnMobile
       media={
         <div className={styles.mediaWrapper}>
           <picture>
