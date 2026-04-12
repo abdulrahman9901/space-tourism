@@ -43,12 +43,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${bellefair.variable} antialiased min-h-screen bg-black text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${bellefair.variable} flex h-dvh max-h-dvh flex-col overflow-hidden bg-black antialiased text-white`}
       >
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-1 lg:min-h-[var(--layout-page-min-height)]">{children}</main>
-        </div>
+        <Header />
+        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:min-h-[var(--layout-page-min-height)]">
+          {children}
+        </main>
       </body>
     </html>
   );

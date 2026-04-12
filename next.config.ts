@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
       "@tailwindcss/node": nm("@tailwindcss", "node"),
     },
   },
+  webpack: (config) => {
+    config.resolve = config.resolve ?? {};
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      tailwindcss: nm("tailwindcss", "index.css"),
+    };
+    return config;
+  },
 };
 
 export default nextConfig;
